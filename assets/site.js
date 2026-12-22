@@ -61,6 +61,13 @@
       sessionStorage.setItem("cc-entry", location.pathname);
     }
     document.querySelectorAll("#apply form[data-form]").forEach(function (form) {
+      if (window.crypto && window.crypto.randomUUID) {
+        var ref = document.createElement("input");
+        ref.type = "hidden";
+        ref.name = "recruiting_id";
+        ref.value = window.crypto.randomUUID();
+        form.prepend(ref);
+      }
       ["source", "entry"].forEach(function (key) {
         var field = document.createElement("input");
         field.type = "hidden";
