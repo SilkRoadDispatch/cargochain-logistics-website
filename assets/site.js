@@ -42,6 +42,35 @@
   // Footer year
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
+  // Keep only channel categories and public landing paths for this tab.
+  // Never forward raw referral URLs, search terms or arbitrary campaign values.
+  try {
+    var source = (new URLSearchParams(location.search).get("utm_source") || "").toLowerCase();
+    var ref = document.referrer ? new URL(document.referrer) : null;
+    var channels = {chatgpt:"ChatGPT", "chatgpt.com":"ChatGPT", google:"Google", bing:"Bing",
+      telegram:"Telegram", facebook:"Facebook", instagram:"Instagram", linkedin:"LinkedIn"};
+    var channel = Object.prototype.hasOwnProperty.call(channels, source) ? channels[source] : "";
+    if (!channel && ref && ref.origin !== location.origin) {
+      var host = ref.hostname.replace(/^(www|m|l|lm)\./, "");
+      channel = host === "t.me" ? "Telegram" : Object.keys(channels).reduce(function (result, key) {
+        return host === key + ".com" ? channels[key] : result;
+      }, "Other referral");
+    }
+    if (channel || !sessionStorage.getItem("cc-source")) {
+      sessionStorage.setItem("cc-source", channel || "Direct or unknown");
+      sessionStorage.setItem("cc-entry", location.pathname);
+    }
+    document.querySelectorAll("#apply form[data-form]").forEach(function (form) {
+      ["source", "entry"].forEach(function (key) {
+        var field = document.createElement("input");
+        field.type = "hidden";
+        field.name = "recruiting_" + key;
+        field.value = sessionStorage.getItem("cc-" + key);
+        form.appendChild(field);
+      });
+    });
+  } catch (error) { /* Applications also work when storage is disabled. */ }
+
   // Native POST keeps provider CAPTCHA enabled, including without JavaScript.
   document.querySelectorAll("form[data-form]").forEach(function (form) {
     var button = form.querySelector("[type=submit]");
@@ -97,7 +126,8 @@
   // Owner-operator earnings calculator
   var calc = document.getElementById("calc");
   if (calc) {
-    var fmt = function (n) { return (n < 0 ? "-$" : "$") + Math.abs(Math.round(n)).toLocaleString("en-US"); };
+    var dollars = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+    var fmt = function (n) { return dollars.format(n); };
     var val = function (id) {
       var number = Number(document.getElementById(id).value);
       return Number.isFinite(number) ? Math.max(0, number) : 0;

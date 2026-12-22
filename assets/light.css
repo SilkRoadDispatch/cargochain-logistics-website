@@ -134,3 +134,22 @@ input,select,textarea { background-color:#f8fbff; border-color:#bfcede; border-r
 @media(max-width:1000px) { .operator-grid { gap:30px; }.load-breakdown { padding:24px; }.before-call { grid-template-columns:1fr; gap:20px; } }
 @media(max-width:760px) { .operator-grid { grid-template-columns:1fr; }.operator-reality .section-heading-row { display:block; }.operator-reality .section-heading-row>p { max-width:none; margin-top:20px; }.load-breakdown { padding:24px; }.operator-answers>article { gap:12px; }.before-call { padding:24px; }.before-call ul,.other-paths { grid-template-columns:1fr; }.other-paths>a { padding:18px 0; border-bottom:1px solid var(--line); }.operator-contact { align-items:flex-start; flex-direction:column; } }
 @media(prefers-reduced-motion:reduce) { .other-paths strong span { transition:none; } }
+
+/* Owner-operator guides and recruiting areas */
+.recruit-region { background: #f3f8fe; }
+.recruit-fit { min-width: 0; background: white; padding: clamp(20px,3vw,36px); border: 1px solid #dbe7f2; border-top: 4px solid #f57822; border-radius: 18px; }
+.recruit-fit h3 { font-size: 1.4rem; margin-top: 0; }
+.recruit-fit .spec td { white-space: nowrap; text-align: right; }
+.recruit-guide h1 { font-size: clamp(2rem,5vw,3.7rem); line-height: 1.1; max-width: 21ch; margin: 20px 0; }
+.recruit-guide .lead { max-width: 68ch; }
+.recruit-guide .grid { margin-top: 28px; }
+.recruit-region .text-link,.recruit-guide .text-link { color: #095ea7; text-decoration: underline; text-underline-offset: 4px; }
+.recruit-region p,.recruit-guide .split p { margin: 14px 0 20px; line-height: 1.65; }
+#regions,#requirements,#example,#apply,#calculator { scroll-margin-top: 92px; }
+.calc-out .row,.calc-out .big { flex-wrap: wrap; gap: 8px; }
+.calc-out b { overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .recruit-fit .spec th { width: auto; }
+  .recruit-fit .spec td { padding-inline: 4px; }
+  .recruit-region .btn-row .btn { flex: 1 1 auto; }
+}
