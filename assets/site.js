@@ -78,6 +78,16 @@
     });
   } catch (error) { /* Applications also work when storage is disabled. */ }
 
+  var truck = document.getElementById("oo-truck");
+  if (truck) {
+    var year = new Date().getFullYear();
+    truck.addEventListener("input", function () {
+      var model = /^\s*(\d{4})\s+\S/.exec(truck.value);
+      truck.setCustomValidity(model && +model[1] >= year - 10 && +model[1] <= year + 1 ? "" :
+        "Start with the model year (" + (year - 10) + " or newer), then the make and model. No rentals.");
+    });
+  }
+
   // Native POST keeps provider CAPTCHA enabled, including without JavaScript.
   document.querySelectorAll("form[data-form]").forEach(function (form) {
     var button = form.querySelector("[type=submit]");
@@ -140,13 +150,13 @@
       return Number.isFinite(number) ? Math.max(0, number) : 0;
     };
     var run = function () {
-      var miles = val("c-miles"), rpm = val("c-rpm"), ins = val("c-ins"), fact = val("c-fact") / 100;
+      var miles = val("c-miles"), rpm = val("c-rpm"), ins = val("c-ins"), fact = 0.025;
       var mpg = Math.max(1, val("c-mpg")), fuel = val("c-fuel"), fixed = val("c-fixed");
       var gross = miles * rpm;
       var fee = gross * 0.12;
       var factCost = gross * fact;
       var fuelCost = ((miles + val("c-empty")) / mpg) * fuel;
-      var net = gross - fee - factCost - ins - fuelCost - fixed;
+      var net = gross - fee - factCost - ins - fuelCost - fixed - 41;
       document.getElementById("o-gross").textContent = fmt(gross);
       document.getElementById("o-fee").textContent = "-" + fmt(fee);
       document.getElementById("o-fact").textContent = factCost ? "-" + fmt(factCost) : "$0";
