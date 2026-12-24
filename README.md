@@ -14,7 +14,7 @@ USDOT 4081213 · MC 1552696 · West Chester, OH
 | `about.html` | Company info and contact |
 
 ## Forms
-All seven forms POST to **info@cargochainlogistics.com** through [FormSubmit](https://formsubmit.co/documentation). Each HTML form contains its endpoint, subject, and source URL. Native submission opens the provider security check; CAPTCHA is enabled by default and the provider recognizes the hidden `_honey` field. JavaScript adds duplicate-submit protection and restores buttons on browser Back. No client-side success message claims delivery.
+All seven forms POST to **info@cargochainlogistics.com** through [FormSubmit](https://formsubmit.co/documentation). Each HTML form contains its endpoint, subject, and source URL. Native submission opens the provider security check; CAPTCHA is enabled by default and the provider recognizes the hidden `_honey` field. Modern browsers open the CAPTCHA in a separate tab. The original page checks the FleetOptimus cargochain-receipt endpoint using a random form UUID. Only a positive inbox match displays Received. The return page is informational. A timeout does not resend. Never use the return page or click as a conversion. The optional campaign_code in the email is limited to the named Ohio campaigns in site.js.
 
 Inbox activation is required. A real QA request on November 20, 2026 reached the provider, which reported that an activation email was sent. Inbox activation and final message receipt are still pending verification. After activation, test each form on the production domain and verify its subject and fields in the inbox. Spam protection reduces automation; it cannot eliminate human scams or all spam.
 
