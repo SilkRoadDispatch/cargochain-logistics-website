@@ -11,7 +11,7 @@
 <meta property="og:description" content="Lease your 24–26 ft box truck onto CargoChain in Ohio and nearby states. Review fees, estimate weekly earnings or request a freight quote.">
 <meta property="og:url" content="https://cargochainlogistics.com/">
 <meta property="og:image" content="https://cargochainlogistics.com/assets/cargochain-truck-branded.webp">
-<meta property="og:image:alt" content="CargoChain straight box truck at a loading dock">
+<meta property="og:image:alt" content="CargoChain box truck at a loading dock">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/favicon.png" type="image/png">
@@ -23,21 +23,69 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Organization",
+  "@type": "LocalBusiness",
   "@id": "https://cargochainlogistics.com/#organization",
   "name": "CargoChain Logistics LLC",
   "url": "https://cargochainlogistics.com/",
   "logo": "https://cargochainlogistics.com/assets/logo-full.png",
   "email": "info@cargochainlogistics.com",
   "telephone": "+1-513-572-7202",
-  "address": { "@type": "PostalAddress", "streetAddress": "8200 Beckett Park Dr", "addressLocality": "West Chester", "addressRegion": "OH", "postalCode": "45069", "addressCountry": "US" },
-  "identifier": [ { "@type": "PropertyValue", "propertyID": "USDOT", "value": "4081213" }, { "@type": "PropertyValue", "propertyID": "MC", "value": "1552696" } ],
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "8200 Beckett Park Dr",
+    "addressLocality": "West Chester",
+    "addressRegion": "OH",
+    "postalCode": "45069",
+    "addressCountry": "US"
+  },
+  "identifier": [
+    {
+      "@type": "PropertyValue",
+      "propertyID": "USDOT",
+      "value": "4081213"
+    },
+    {
+      "@type": "PropertyValue",
+      "propertyID": "MC",
+      "value": "1552696"
+    }
+  ],
   "description": "Interstate general freight carrier specializing in 24–26ft straight box trucks. Back-office, dispatch and compliance services for box truck owner-operators.",
-  "areaServed": "US"
+  "areaServed": "US",
+  "legalName": "CargoChain Logistics LLC",
+  "sameAs": [
+    "https://www.facebook.com/CargoChainLogistics/",
+    "https://www.instagram.com/cargochain.logistics/"
+  ],
+  "image": "https://cargochainlogistics.com/assets/cargochain-truck-branded.webp",
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday"
+    ],
+    "opens": "07:00",
+    "closes": "17:00"
+  },
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "dispatch",
+    "telephone": "+1-513-572-7202",
+    "hoursAvailable": {
+      "@type": "OpeningHoursSpecification",
+      "opens": "00:00",
+      "closes": "23:59"
+    }
+  }
 }
 </script>
 <link rel="stylesheet" href="assets/refresh.css">
 <link rel="stylesheet" href="assets/light.css">
+<meta property="og:site_name" content="CargoChain Logistics">
 </head>
 <body class="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -83,8 +131,8 @@
     <div class="breakdown-heading"><span class="eyebrow">Let’s put numbers on it</span><span class="example-label">Illustrative example</span></div>
     <h3 id="breakdown-title">One $1,000 line-haul load.</h3>
     <p class="breakdown-intro">A simple look at the split—not a promised load rate or take-home amount.</p>
-    <dl class="load-math"><div><dt>Line-haul gross</dt><dd>$1,000</dd></div><div><dt>CargoChain fee <span>12%</span></dt><dd>−$120</dd></div><div class="load-remainder"><dt>After 2.5% factoring on this invoice</dt><dd>$855</dd></div></dl>
-    <div class="split-bar" aria-hidden="true"><span>88% before factoring</span><span>12%</span></div>
+    <dl class="load-math"><div><dt>Line-haul gross</dt><dd>$1,000</dd></div><div><dt>CargoChain fee <span>12%</span></dt><dd>−$120</dd></div><div><dt>Mandatory factoring <span>2.5%</span></dt><dd>−$25</dd></div><div class="load-remainder"><dt>Before truck expenses</dt><dd>$855</dd></div></dl>
+    
     <p class="cost-note"><strong>Then account for your operating costs.</strong> Insurance, fuel, maintenance, tolls, and truck payments still come out of your share. Mandatory factoring costs 2.5% of the invoice and is separate from our 12% fee. ELD and dashcam cost $41 weekly. Trucks must be non-rental and no more than 10 model years old.</p>
     <a class="btn dark" href="box-truck-earnings-calculator.html">Run the numbers for your truck <span aria-hidden="true">↗</span></a>
     <p><a class="text-link" href="box-truck-earnings-calculator.html#example">See a five-load week with fuel, insurance and ELD deductions ↗</a></p>
@@ -123,6 +171,7 @@
       <li><a href="owner-operators.html">Owner-operators</a></li>
       <li><a href="box-truck-earnings-calculator.html">Earnings calculator</a></li>
       <li><a href="ohio-box-truck-lease-on.html">Ohio lease-on guide</a></li>
+      <li><a href="box-truck-measurement-guide.html">Truck measurement guide</a></li>
       <li><a href="drivers.html">Driver jobs</a></li>
       <li><a href="owner-operators.html#apply">Apply</a></li>
     </ul></div>
@@ -136,7 +185,8 @@
       <li><a href="tel:+15135727202">(513) 572-7202</a></li>
       <li><a href="mailto:info@cargochainlogistics.com">info@cargochainlogistics.com</a></li>
       <li>8200 Beckett Park Dr, West Chester, OH 45069</li>
-      <li>Trucks in Cincinnati, Chicago, Detroit, Birmingham &amp; Orlando</li>
+      <li>Office visits Mon–Sat, 7 AM–5 PM ET<br>Dispatch by phone 24/7</li>
+      <li><a rel="me" href="https://www.facebook.com/CargoChainLogistics/">Facebook</a> · <a rel="me" href="https://www.instagram.com/cargochain.logistics/">Instagram</a></li>
     </ul></div>
   </div>
   <div class="legal">
